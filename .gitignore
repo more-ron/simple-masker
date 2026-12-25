@@ -17,3 +17,10 @@ tmp
 _yardoc
 doc/
 Gemfile.lock
+
+# Editor directories
+.idea/
+.vscode/
+.vs/
+.fleet/
+.zed/
