@@ -1,11 +1,16 @@
-simple-masker
-=============
+# simple-masker
 
-<a href="https://travis-ci.org/more-ron/simple-masker"><img src="https://travis-ci.org/more-ron/simple-masker.png" /></a>
+[![Build Status][travis-badge]][travis]
 
-A lightweight Ruby implementation of the presenter / masker pattern.
+A lightweight Ruby implementation of the presenter/masker pattern.
 
-Unlike Ruby's `SimpleDelegator`, which delegates all methods of the wrapped object by default, `SimpleMasker` hides all methods by default and exposes only the ones you explicitly reveal. This allowlist approach makes it especially useful for adding a layer of security around sensitive information that should never be revealed in certain parts of an application (such as views, templates, public APIs, or serializers). It has zero runtime dependencies (using only Ruby's standard library `Forwardable`).
+Unlike Ruby's `SimpleDelegator`, which delegates all methods of the wrapped
+object by default, `SimpleMasker` hides all methods by default and exposes only
+the ones you explicitly reveal. This allowlist approach makes it especially
+useful for adding a layer of security around sensitive information that should
+never be revealed in certain parts of an application (such as views, templates,
+public APIs, or serializers). It has zero runtime dependencies (using only
+`Forwardable` from Ruby's standard library).
 
 ## Installation
 
@@ -29,7 +34,8 @@ gem install simple-masker
 
 ## Usage
 
-Subclass `SimpleMasker`, declare what it wraps with `masks`, reveal any methods you want to delegate with `reveal_method`, and add your own presenter methods:
+Subclass `SimpleMasker`, declare what it wraps with `masks`, reveal any methods
+you want to delegate with `reveal_method`, and add your own presenter methods:
 
 ```ruby
 require "simple-masker"
@@ -72,7 +78,11 @@ presenter.password_hash               # => raises NoMethodError
 
 ### Protecting Sensitive Information
 
-Because `SimpleMasker` hides everything by default, you can wrap domain objects before passing them into views, templates, public API serializers, or third-party integrations so sensitive fields can never be accidentally exposed. Omit `masks` (or mark the reader `private`) to prevent callers from reaching the underlying object:
+Because `SimpleMasker` hides everything by default, you can wrap domain objects
+before passing them into views, templates, public API serializers, or
+third-party integrations so sensitive fields can never be accidentally exposed.
+Omit `masks` (or mark the reader `private`) to prevent callers from reaching
+the underlying object:
 
 ```ruby
 class Customer
@@ -113,22 +123,32 @@ profile.customer     # => raises NoMethodError
 
 ### API Overview
 
-* `masks :name` — Defines a method with the given name that returns the wrapped object, making it easy to reference inside presenter methods.
-* `reveal_method :method_one, :method_two` — Explicitly delegates one or more methods to the wrapped object via `Forwardable`. Can be called with a single method name, multiple method names, or multiple times in a class definition.
+* `masks :name` — Defines a method with the given name that returns the wrapped
+  object, making it easy to reference inside presenter methods.
+* `reveal_method :method_one, :method_two` — Explicitly delegates one or more
+  methods to the wrapped object via `Forwardable`. It can be called with one or
+  more method names, and can be called multiple times in a class definition.
 
 ## [Documentation](http://more-ron.github.io/simple-masker/)
 
 ## Contributing to simple-masker
 
-* Check out the latest master to make sure the feature hasn't been implemented or the bug hasn't been fixed yet.
-* Check out the issue tracker to make sure someone already hasn't requested it and/or contributed it.
+* Check out the latest `master` branch to make sure the feature hasn't been
+  implemented or the bug hasn't been fixed yet.
+* Check out the issue tracker to make sure someone hasn't already requested or
+  contributed it.
 * Fork the project.
 * Start a feature/bugfix branch.
 * Commit and push until you are happy with your contribution.
-* Make sure to add tests for it. This is important so I don't break it in a future version unintentionally.
-* Please try not to mess with the Rakefile, version, or history. If you want to have your own version, or is otherwise necessary, that is fine, but please isolate to its own commit so I can cherry-pick around it.
+* Make sure to add tests for it. This is important so I don't unintentionally
+  break it in a future version.
+* Please try not to mess with the `Rakefile`, version, or history. If you want
+  to have your own version, or it is otherwise necessary, that is fine, but
+  please isolate it to its own commit so I can cherry-pick around it.
 
 ## Copyright
 
-Copyright (c) 2013 MoreRon. See LICENSE.txt for
-further details.
+Copyright (c) 2013 MoreRon. See `LICENSE.txt` for further details.
+
+[travis]: https://travis-ci.org/more-ron/simple-masker
+[travis-badge]: https://travis-ci.org/more-ron/simple-masker.png
